@@ -19,6 +19,7 @@ export interface CoreSettingsForm {
   startReadyTimeoutMs: number
   startStableWindowMs: number
   bridgeCustomDns: string
+  defaultConnectorType: string
 }
 
 export interface CoreEditForm {

@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react'
-import { Button, FormItem, Input, Modal, Switch, Textarea } from '../../../../shared/components'
+import { Button, FormItem, Input, Modal, Select, Switch, Textarea } from '../../../../shared/components'
 import type { CoreSettingsForm } from '../coreManagement.types'
 
 interface CoreSettingsModalProps {
@@ -31,6 +31,16 @@ export function CoreSettingsModal({ open, form, saving, setForm, onClose, onSave
             value={form.userDataRoot}
             onChange={e => setForm(prev => ({ ...prev, userDataRoot: e.target.value }))}
             placeholder="例如：data"
+          />
+        </FormItem>
+        <FormItem label="代理连接栈" hint="xray 为 Xray + sing-box 组合栈，mihomo 为独立 Mihomo 栈；切换后需重新跑批量测速，不会跨栈混用。">
+          <Select
+            value={form.defaultConnectorType}
+            onChange={e => setForm(prev => ({ ...prev, defaultConnectorType: e.target.value }))}
+            options={[
+              { value: 'xray', label: 'Xray（组合栈）' },
+              { value: 'mihomo', label: 'Mihomo' },
+            ]}
           />
         </FormItem>
         <FormItem label="默认指纹参数">

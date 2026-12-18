@@ -76,7 +76,7 @@ func (c UpdateConfig) IsEnabled() bool {
 	return c.Enabled == nil || *c.Enabled
 }
 
-// ShouldAutoCheck 未显式配置时默认开启自动检查。
+// ShouldAutoCheck 未显式配置时默认关闭自动检查（本地编译版本无需联网检查更新）。
 func (c UpdateConfig) ShouldAutoCheck() bool {
 	return c.AutoCheck == nil || *c.AutoCheck
 }

@@ -417,7 +417,7 @@ func DefaultConfig() *Config {
 		},
 		Update: UpdateConfig{
 			Enabled:            boolPtr(true),
-			AutoCheck:          boolPtr(true),
+			AutoCheck:          boolPtr(false),
 			CheckIntervalHours: 24,
 			Repo:               "black-ant/Ant-Browser",
 			VerifyChecksum:     boolPtr(true),

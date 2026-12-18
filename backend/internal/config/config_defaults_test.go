@@ -141,8 +141,11 @@ func TestNormalizeConfigUpdateDefaults(t *testing.T) {
 	if config.Update.CheckIntervalHours != 24 {
 		t.Fatalf("update interval = %d, want 24", config.Update.CheckIntervalHours)
 	}
-	if !config.Update.IsEnabled() || !config.Update.ShouldAutoCheck() || !config.Update.VerifySHA256() {
+	if !config.Update.IsEnabled() || !config.Update.VerifySHA256() {
 		t.Fatal("update defaults should be enabled with checksum verification")
+	}
+	if config.Update.ShouldAutoCheck() {
+		t.Fatal("auto update check should be disabled by default")
 	}
 
 	off := false

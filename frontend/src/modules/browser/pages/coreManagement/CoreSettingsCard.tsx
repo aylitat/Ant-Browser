@@ -11,6 +11,11 @@ const settingsValueClass = 'min-h-8 rounded-lg border border-[var(--color-border
 const settingsListClass = 'min-h-9 max-h-32 overflow-auto whitespace-pre-wrap rounded-lg border border-[var(--color-border-muted)] bg-[var(--color-bg-subtle)] px-3 py-2 text-sm leading-5 text-[var(--color-text-primary)]'
 const settingsCompactListClass = `${settingsValueClass} max-h-16 overflow-auto whitespace-pre-wrap`
 
+const connectorTypeLabels: Record<string, string> = {
+  xray: 'Xray（组合栈）',
+  mihomo: 'Mihomo',
+}
+
 export function CoreSettingsCard({ settings, onEdit }: CoreSettingsCardProps) {
   return (
     <Card>
@@ -30,6 +35,7 @@ export function CoreSettingsCard({ settings, onEdit }: CoreSettingsCardProps) {
           <SettingsValue className="lg:col-span-1" label="恢复历史标签" value={settings.restoreLastSession ? '开启' : '关闭'} />
           <SettingsValue className="lg:col-span-1" label="轻启动模式" value={settings.lightStartEnabled ? '开启' : '关闭'} />
           <SettingsValue className="lg:col-span-1" label="桥接 DNS" value={settings.bridgeCustomDns.trim() ? '自定义' : '跟随订阅'} />
+          <SettingsValue className="lg:col-span-2" label="代理连接栈" value={connectorTypeLabels[settings.defaultConnectorType] || settings.defaultConnectorType || '-'} />
           <SettingsValue className="lg:col-span-2" label="启动就绪超时" value={`${settings.startReadyTimeoutMs} ms`} />
           <SettingsValue className="lg:col-span-2" label="启动稳定窗口" value={`${settings.startStableWindowMs} ms`} />
           <SettingsList className="col-span-2 lg:col-span-2" label="默认启动页面" values={settings.defaultStartUrls} compact />

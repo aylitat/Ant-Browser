@@ -45,6 +45,7 @@ export function CoreManagementPage() {
     startReadyTimeoutMs: 3000,
     startStableWindowMs: 1200,
     bridgeCustomDns: '',
+    defaultConnectorType: 'xray',
   })
   const [savingSettings, setSavingSettings] = useState(false)
 
@@ -464,6 +465,7 @@ export function CoreManagementPage() {
       startReadyTimeoutMs: settings.startReadyTimeoutMs,
       startStableWindowMs: settings.startStableWindowMs,
       bridgeCustomDns: settings.bridgeCustomDns,
+      defaultConnectorType: settings.defaultConnectorType || 'xray',
     })
     setSettingsModalOpen(true)
   }
@@ -482,7 +484,7 @@ export function CoreManagementPage() {
         restoreLastSession: settingsForm.restoreLastSession,
         startReadyTimeoutMs: Math.max(1000, Number(settingsForm.startReadyTimeoutMs) || 3000),
         startStableWindowMs: Math.max(0, Number(settingsForm.startStableWindowMs) || 1200),
-        defaultConnectorType: settings.defaultConnectorType || 'xray',
+        defaultConnectorType: settingsForm.defaultConnectorType || 'xray',
         bridgeCustomDns: settingsForm.bridgeCustomDns,
       }
       await saveBrowserSettings(newSettings)
